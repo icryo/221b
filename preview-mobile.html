@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Mobile Design System Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            lg: 'var(--radius)',
+            md: 'calc(var(--radius) - 2px)',
+            sm: 'calc(var(--radius) - 4px)',
+          },
+          colors: {
+            border: 'hsl(var(--border))',
+            input: 'hsl(var(--input))',
+            ring: 'hsl(var(--ring))',
+            background: {
+              DEFAULT: 'hsl(var(--background))',
+              subtle: 'hsl(var(--background-subtle))',
+            },
+            foreground: {
+              DEFAULT: 'hsl(var(--foreground))',
+              muted: 'hsl(var(--muted-foreground))',
+            },
+            primary: {
+              DEFAULT: 'hsl(var(--primary))',
+              foreground: 'hsl(var(--primary-foreground))',
+            },
+            secondary: {
+              DEFAULT: 'hsl(var(--secondary))',
+              foreground: 'hsl(var(--secondary-foreground))',
+            },
+            destructive: {
+              DEFAULT: 'hsl(var(--destructive))',
+              foreground: 'hsl(var(--destructive-foreground))',
+            },
+            muted: {
+              DEFAULT: 'hsl(var(--muted))',
+              foreground: 'hsl(var(--muted-foreground))',
+            },
+            accent: {
+              DEFAULT: 'hsl(var(--accent))',
+              foreground: 'hsl(var(--accent-foreground))',
+            },
+            card: {
+              DEFAULT: 'hsl(var(--card))',
+              foreground: 'hsl(var(--card-foreground))',
+            },
+          },
+          boxShadow: {
+            card: '0px 2px 8px rgba(0, 0, 0, 0.08)',
+            float: '0px 8px 24px rgba(0, 0, 0, 0.12)',
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    :root {
+      /* Greyscale palette - refined */
+      --background: 0 0% 100%;
+      --background-subtle: 0 0% 96%;
+      --foreground: 0 0% 9%;
+      --card: 0 0% 100%;
+      --card-foreground: 0 0% 9%;
+      --primary: 0 0% 9%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 0 0% 94%;
+      --secondary-foreground: 0 0% 9%;
+      --muted: 0 0% 94%;
+      --muted-foreground: 0 0% 45%;
+      --accent: 0 0% 94%;
+      --accent-foreground: 0 0% 9%;
+      --destructive: 0 0% 30%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 0 0% 92%;
+      --input: 0 0% 90%;
+      --ring: 0 0% 9%;
+      --radius: 0.75rem;
+    }
+
+    .dark {
+      --background: 0 0% 4%;
+      --background-subtle: 0 0% 7%;
+      --foreground: 0 0% 98%;
+      --card: 0 0% 11%;
+      --card-foreground: 0 0% 98%;
+      --primary: 0 0% 98%;
+      --primary-foreground: 0 0% 9%;
+      --secondary: 0 0% 18%;
+      --secondary-foreground: 0 0% 98%;
+      --muted: 0 0% 18%;
+      --muted-foreground: 0 0% 55%;
+      --accent: 0 0% 18%;
+      --accent-foreground: 0 0% 98%;
+      --destructive: 0 0% 70%;
+      --destructive-foreground: 0 0% 9%;
+      --border: 0 0% 20%;
+      --input: 0 0% 20%;
+      --ring: 0 0% 98%;
+    }
+
+    /* iOS-style safe areas */
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  </style>
+</head>
+
+<body class="bg-background-subtle text-foreground font-sans max-w-[430px] mx-auto min-h-screen">
+
+<!-- Mobile Frame Container -->
+<div class="flex flex-col min-h-screen">
+
+  <!-- Status Bar (Simulated) -->
+  <div class="bg-card px-4 py-2 flex items-center justify-between text-xs">
+    <span class="font-medium">9:41</span>
+    <div class="flex items-center gap-1">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z"/></svg>
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+      <svg class="w-6 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17 4h-3V2h-4v2H7v18h10V4z"/></svg>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-card border-b border-border px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+    <div>
+      <h1 class="text-lg font-semibold leading-tight">Dashboard</h1>
+      <p class="text-xs text-muted-foreground">Welcome back, John</p>
+    </div>
+    <button
+      onclick="document.documentElement.classList.toggle('dark')"
+      class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+    </button>
+  </header>
+
+  <!-- Scrollable Content -->
+  <main class="flex-1 overflow-y-auto pb-20">
+
+    <!-- Stats Cards (Horizontal Scroll) -->
+    <section class="px-4 py-4">
+      <div class="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory">
+        <div class="flex-shrink-0 w-36 bg-card border border-border rounded-lg p-4 shadow-card snap-start">
+          <p class="text-xs text-muted-foreground">Total Apps</p>
+          <p class="text-xl font-bold mt-1 tabular-nums">12</p>
+          <p class="text-xs text-foreground mt-1">+2</p>
+        </div>
+        <div class="flex-shrink-0 w-36 bg-card border border-border rounded-lg p-4 shadow-card snap-start">
+          <p class="text-xs text-muted-foreground">Active Users</p>
+          <p class="text-xl font-bold mt-1 tabular-nums">1,482</p>
+          <p class="text-xs text-foreground mt-1">+12.5%</p>
+        </div>
+        <div class="flex-shrink-0 w-36 bg-card border border-border rounded-lg p-4 shadow-card snap-start">
+          <p class="text-xs text-muted-foreground">API Calls</p>
+          <p class="text-xl font-bold mt-1 tabular-nums">89.2K</p>
+          <p class="text-xs text-muted-foreground mt-1">24h</p>
+        </div>
+        <div class="flex-shrink-0 w-36 bg-card border border-border rounded-lg p-4 shadow-card snap-start">
+          <p class="text-xs text-muted-foreground">Status</p>
+          <p class="text-lg font-semibold mt-1">Online</p>
+          <p class="text-xs text-muted-foreground mt-1">All systems</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="px-4 pb-4">
+      <div class="grid grid-cols-4 gap-2">
+        <button class="flex flex-col items-center gap-1 p-3 bg-card border border-border rounded-lg">
+          <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <span class="text-xs font-medium">New</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 p-3 bg-card border border-border rounded-lg">
+          <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          </div>
+          <span class="text-xs font-medium">Stats</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 p-3 bg-card border border-border rounded-lg">
+          <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          </div>
+          <span class="text-xs font-medium">Team</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 p-3 bg-card border border-border rounded-lg">
+          <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <span class="text-xs font-medium">Settings</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Projects List (iOS-style grouped) -->
+    <section class="px-4 pb-4">
+      <h2 class="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2 px-1">Projects</h2>
+      <div class="bg-card border border-border rounded-lg overflow-hidden divide-y divide-border">
+        <div class="flex items-center gap-3 p-4 active:bg-secondary">
+          <div class="w-10 h-10 rounded-lg bg-foreground flex items-center justify-center text-background font-semibold text-sm">MA</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-medium truncate">Mobile App v2</p>
+            <p class="text-xs text-muted-foreground">Engineering</p>
+          </div>
+          <span class="px-2 py-1 rounded-full text-xs font-medium bg-secondary text-secondary-foreground">Active</span>
+          <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </div>
+        <div class="flex items-center gap-3 p-4 active:bg-secondary">
+          <div class="w-10 h-10 rounded-lg bg-muted-foreground flex items-center justify-center text-background font-semibold text-sm">AG</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-medium truncate">API Gateway</p>
+            <p class="text-xs text-muted-foreground">Platform</p>
+          </div>
+          <span class="px-2 py-1 rounded-full text-xs font-medium bg-secondary text-secondary-foreground">Active</span>
+          <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </div>
+        <div class="flex items-center gap-3 p-4 active:bg-secondary">
+          <div class="w-10 h-10 rounded-lg bg-muted-foreground flex items-center justify-center text-background font-semibold text-sm">DR</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-medium truncate">Dashboard Redesign</p>
+            <p class="text-xs text-muted-foreground">Design</p>
+          </div>
+          <span class="px-2 py-1 rounded-full text-xs font-medium border border-border">In Progress</span>
+          <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </div>
+        <div class="flex items-center gap-3 p-4 active:bg-secondary">
+          <div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground font-semibold text-sm">LM</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-medium truncate">Legacy Migration</p>
+            <p class="text-xs text-muted-foreground">Infrastructure</p>
+          </div>
+          <span class="px-2 py-1 rounded-full text-xs font-medium border border-border text-muted-foreground">Paused</span>
+          <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="px-4 pb-4">
+      <h2 class="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2 px-1">Recent Activity</h2>
+      <div class="bg-card border border-border rounded-lg overflow-hidden divide-y divide-border">
+        <div class="flex items-center gap-3 p-4">
+          <div class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium">Deployment completed</p>
+            <p class="text-xs text-muted-foreground truncate">Production build v2.4.1</p>
+          </div>
+          <span class="text-xs text-muted-foreground flex-shrink-0">2m</span>
+        </div>
+        <div class="flex items-center gap-3 p-4">
+          <div class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium">API keys rotated</p>
+            <p class="text-xs text-muted-foreground truncate">Security credentials updated</p>
+          </div>
+          <span class="text-xs text-muted-foreground flex-shrink-0">1h</span>
+        </div>
+        <div class="flex items-center gap-3 p-4">
+          <div class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium">New team member</p>
+            <p class="text-xs text-muted-foreground truncate">Sarah joined development</p>
+          </div>
+          <span class="text-xs text-muted-foreground flex-shrink-0">3h</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings List (iOS-style) -->
+    <section class="px-4 pb-4">
+      <h2 class="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2 px-1">Settings</h2>
+      <div class="bg-card border border-border rounded-lg overflow-hidden divide-y divide-border">
+        <div class="flex items-center gap-3 p-4 active:bg-secondary">
+          <div class="w-8 h-8 rounded-lg bg-foreground flex items-center justify-center">
+            <svg class="w-4 h-4 text-background" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          </div>
+          <span class="flex-1 text-sm font-medium">Account</span>
+          <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </div>
+        <div class="flex items-center gap-3 p-4 active:bg-secondary">
+          <div class="w-8 h-8 rounded-lg bg-muted-foreground flex items-center justify-center">
+            <svg class="w-4 h-4 text-background" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+          </div>
+          <span class="flex-1 text-sm font-medium">Notifications</span>
+          <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </div>
+        <div class="flex items-center gap-3 p-4 active:bg-secondary">
+          <div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </div>
+          <span class="flex-1 text-sm font-medium">Privacy & Security</span>
+          <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Elements -->
+    <section class="px-4 pb-4">
+      <h2 class="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2 px-1">Form Elements</h2>
+      <div class="bg-card border border-border rounded-lg p-4 space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1.5">Text Input</label>
+          <input type="text" placeholder="Enter text..." class="w-full px-3 py-3 rounded-lg border border-input bg-background text-base focus:outline-none focus:ring-2 focus:ring-ring" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1.5">Select</label>
+          <select class="w-full px-3 py-3 rounded-lg border border-input bg-background text-base focus:outline-none focus:ring-2 focus:ring-ring appearance-none">
+            <option>Option 1</option>
+            <option>Option 2</option>
+            <option>Option 3</option>
+          </select>
+        </div>
+        <div class="flex gap-2">
+          <button class="flex-1 px-4 py-3 rounded-lg text-sm font-medium bg-primary text-primary-foreground active:scale-[0.98] transition-transform">Primary</button>
+          <button class="flex-1 px-4 py-3 rounded-lg text-sm font-medium bg-secondary text-secondary-foreground active:scale-[0.98] transition-transform">Secondary</button>
+        </div>
+        <button class="w-full px-4 py-3 rounded-lg text-sm font-medium border border-border hover:bg-secondary active:scale-[0.98] transition-transform">Outline Button</button>
+      </div>
+    </section>
+
+    <!-- Alerts -->
+    <section class="px-4 pb-6">
+      <h2 class="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2 px-1">Alerts</h2>
+      <div class="space-y-3">
+        <div class="p-4 rounded-lg bg-secondary border border-border">
+          <p class="text-sm font-medium">Success</p>
+          <p class="text-sm text-muted-foreground">Your changes have been saved.</p>
+        </div>
+        <div class="p-4 rounded-lg bg-card border-2 border-foreground">
+          <p class="text-sm font-medium">Important</p>
+          <p class="text-sm text-muted-foreground">Please review your settings.</p>
+        </div>
+        <div class="p-4 rounded-lg bg-foreground text-background">
+          <p class="text-sm font-medium">Warning</p>
+          <p class="text-sm opacity-80">Your session will expire soon.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-card border-t border-border px-2 pb-[env(safe-area-inset-bottom)]">
+    <div class="flex items-center justify-around py-2">
+      <button class="flex flex-col items-center gap-1 px-4 py-1 text-foreground">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        <span class="text-xs font-medium">Home</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 px-4 py-1 text-muted-foreground">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <span class="text-xs">Search</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 px-4 py-1 text-muted-foreground">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+        <span class="text-xs">Alerts</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 px-4 py-1 text-muted-foreground">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+        <span class="text-xs">Profile</span>
+      </button>
+    </div>
+  </nav>
+
+</div>
+
+</body>
+</html>

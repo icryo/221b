@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Design System Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            lg: 'var(--radius)',
+            md: 'calc(var(--radius) - 2px)',
+            sm: 'calc(var(--radius) - 4px)',
+          },
+          colors: {
+            border: 'hsl(var(--border))',
+            input: 'hsl(var(--input))',
+            ring: 'hsl(var(--ring))',
+            background: {
+              DEFAULT: 'hsl(var(--background))',
+              subtle: 'hsl(var(--background-subtle))',
+            },
+            foreground: {
+              DEFAULT: 'hsl(var(--foreground))',
+              muted: 'hsl(var(--muted-foreground))',
+            },
+            primary: {
+              DEFAULT: 'hsl(var(--primary))',
+              foreground: 'hsl(var(--primary-foreground))',
+            },
+            secondary: {
+              DEFAULT: 'hsl(var(--secondary))',
+              foreground: 'hsl(var(--secondary-foreground))',
+            },
+            destructive: {
+              DEFAULT: 'hsl(var(--destructive))',
+              foreground: 'hsl(var(--destructive-foreground))',
+            },
+            muted: {
+              DEFAULT: 'hsl(var(--muted))',
+              foreground: 'hsl(var(--muted-foreground))',
+            },
+            accent: {
+              DEFAULT: 'hsl(var(--accent))',
+              foreground: 'hsl(var(--accent-foreground))',
+            },
+            card: {
+              DEFAULT: 'hsl(var(--card))',
+              foreground: 'hsl(var(--card-foreground))',
+            },
+          },
+          boxShadow: {
+            card: '0px 2px 8px rgba(0, 0, 0, 0.08)',
+            float: '0px 8px 24px rgba(0, 0, 0, 0.12)',
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    :root {
+      --background: 0 0% 100%;
+      --background-subtle: 240 5% 98%;
+      --foreground: 240 10% 4%;
+      --card: 0 0% 100%;
+      --card-foreground: 240 10% 4%;
+      --primary: 221 83% 53%;
+      --primary-foreground: 210 40% 98%;
+      --secondary: 240 5% 96%;
+      --secondary-foreground: 240 6% 10%;
+      --muted: 240 5% 96%;
+      --muted-foreground: 240 4% 46%;
+      --accent: 240 5% 96%;
+      --accent-foreground: 240 6% 10%;
+      --destructive: 0 84% 60%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 240 6% 90%;
+      --input: 240 6% 90%;
+      --ring: 221 83% 53%;
+      --radius: 0.75rem;
+    }
+
+    .dark {
+      --background: 240 10% 4%;
+      --background-subtle: 240 10% 7%;
+      --foreground: 0 0% 98%;
+      --card: 240 10% 6%;
+      --card-foreground: 0 0% 98%;
+      --primary: 217 91% 60%;
+      --primary-foreground: 222 47% 11%;
+      --secondary: 240 4% 16%;
+      --secondary-foreground: 0 0% 98%;
+      --muted: 240 4% 16%;
+      --muted-foreground: 240 5% 65%;
+      --accent: 240 4% 16%;
+      --accent-foreground: 0 0% 98%;
+      --destructive: 0 63% 31%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 240 4% 16%;
+      --input: 240 4% 16%;
+      --ring: 217 91% 60%;
+    }
+  </style>
+</head>
+
+<body class="bg-background-subtle text-foreground font-sans">
+
+<!-- Theme Toggle (Fixed) -->
+<button
+  onclick="document.documentElement.classList.toggle('dark')"
+  class="fixed top-4 right-4 z-50 bg-card border border-border px-4 py-2 rounded-lg shadow-card text-sm font-medium hover:bg-secondary transition-colors"
+>
+  Toggle Dark Mode
+</button>
+
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-card border-r border-border p-6 flex flex-col gap-6">
+    <div class="text-xl font-bold text-foreground">Ecosystem</div>
+
+    <nav class="flex flex-col gap-1 text-sm">
+      <a href="#" class="px-3 py-2 rounded-md bg-primary text-primary-foreground font-medium">Dashboard</a>
+      <a href="#" class="px-3 py-2 rounded-md text-foreground hover:bg-secondary transition-colors">Analytics</a>
+      <a href="#" class="px-3 py-2 rounded-md text-foreground hover:bg-secondary transition-colors">Projects</a>
+      <a href="#" class="px-3 py-2 rounded-md text-foreground hover:bg-secondary transition-colors">Team</a>
+      <a href="#" class="px-3 py-2 rounded-md text-foreground hover:bg-secondary transition-colors">Settings</a>
+    </nav>
+
+    <div class="mt-auto">
+      <div class="flex items-center gap-3 p-3 rounded-lg bg-secondary">
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-sm font-medium">JD</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium truncate">John Doe</p>
+          <p class="text-xs text-muted-foreground truncate">john@example.com</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="h-16 bg-card border-b border-border flex items-center justify-between px-6">
+      <div class="font-semibold text-lg">Dashboard</div>
+      <div class="flex items-center gap-3">
+        <button class="px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary transition-colors">
+          Export
+        </button>
+        <button class="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium shadow-sm hover:opacity-90 transition-opacity">
+          + New Project
+        </button>
+      </div>
+    </header>
+
+
+    <!-- Page Content -->
+    <main class="p-6 flex flex-col gap-6">
+
+      <!-- Stats Row -->
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-card border border-border rounded-lg p-5 shadow-card">
+          <p class="text-sm text-muted-foreground">Total Apps</p>
+          <p class="text-2xl font-bold mt-1">12</p>
+          <p class="text-xs text-green-600 mt-2">+2 this month</p>
+        </div>
+        <div class="bg-card border border-border rounded-lg p-5 shadow-card">
+          <p class="text-sm text-muted-foreground">Active Users</p>
+          <p class="text-2xl font-bold mt-1">1,482</p>
+          <p class="text-xs text-green-600 mt-2">+12.5% from last week</p>
+        </div>
+        <div class="bg-card border border-border rounded-lg p-5 shadow-card">
+          <p class="text-sm text-muted-foreground">API Requests</p>
+          <p class="text-2xl font-bold mt-1">89.2K</p>
+          <p class="text-xs text-muted-foreground mt-2">Last 24 hours</p>
+        </div>
+        <div class="bg-card border border-border rounded-lg p-5 shadow-card">
+          <p class="text-sm text-muted-foreground">System Health</p>
+          <p class="text-xl font-semibold text-green-600 mt-1">Operational</p>
+          <p class="text-xs text-muted-foreground mt-2">All systems nominal</p>
+        </div>
+      </section>
+
+
+      <!-- Two Column Layout -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Recent Activity -->
+        <div class="lg:col-span-2 bg-card border border-border rounded-lg shadow-card">
+          <div class="p-4 border-b border-border">
+            <h3 class="font-semibold">Recent Activity</h3>
+          </div>
+          <div class="divide-y divide-border">
+            <div class="p-4 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <div class="flex-1">
+                <p class="text-sm font-medium">Deployment completed</p>
+                <p class="text-xs text-muted-foreground">Production build v2.4.1 deployed successfully</p>
+              </div>
+              <span class="text-xs text-muted-foreground">2m ago</span>
+            </div>
+            <div class="p-4 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              </div>
+              <div class="flex-1">
+                <p class="text-sm font-medium">API keys rotated</p>
+                <p class="text-xs text-muted-foreground">Security credentials updated for all services</p>
+              </div>
+              <span class="text-xs text-muted-foreground">1h ago</span>
+            </div>
+            <div class="p-4 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+              </div>
+              <div class="flex-1">
+                <p class="text-sm font-medium">New team member added</p>
+                <p class="text-xs text-muted-foreground">Sarah joined the development team</p>
+              </div>
+              <span class="text-xs text-muted-foreground">3h ago</span>
+            </div>
+            <div class="p-4 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-amber-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+              </div>
+              <div class="flex-1">
+                <p class="text-sm font-medium">Rate limit warning</p>
+                <p class="text-xs text-muted-foreground">API approaching 80% of daily limit</p>
+              </div>
+              <span class="text-xs text-muted-foreground">5h ago</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-card border border-border rounded-lg shadow-card">
+          <div class="p-4 border-b border-border">
+            <h3 class="font-semibold">Quick Actions</h3>
+          </div>
+          <div class="p-4 flex flex-col gap-2">
+            <button class="w-full text-left px-4 py-3 rounded-md bg-secondary hover:bg-accent transition-colors text-sm font-medium">
+              Create new project
+            </button>
+            <button class="w-full text-left px-4 py-3 rounded-md bg-secondary hover:bg-accent transition-colors text-sm font-medium">
+              Invite team member
+            </button>
+            <button class="w-full text-left px-4 py-3 rounded-md bg-secondary hover:bg-accent transition-colors text-sm font-medium">
+              View API docs
+            </button>
+            <button class="w-full text-left px-4 py-3 rounded-md bg-secondary hover:bg-accent transition-colors text-sm font-medium">
+              Configure webhooks
+            </button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Projects Table -->
+      <section class="bg-card border border-border rounded-lg shadow-card">
+        <div class="p-4 border-b border-border flex items-center justify-between">
+          <h3 class="font-semibold">Projects</h3>
+          <input
+            type="text"
+            placeholder="Search projects..."
+            class="px-3 py-1.5 text-sm rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring"
+          />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-secondary/50">
+              <tr class="text-left text-muted-foreground">
+                <th class="px-4 py-3 font-medium">Name</th>
+                <th class="px-4 py-3 font-medium">Status</th>
+                <th class="px-4 py-3 font-medium">Team</th>
+                <th class="px-4 py-3 font-medium">Last Updated</th>
+                <th class="px-4 py-3 font-medium"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="hover:bg-secondary/30 transition-colors">
+                <td class="px-4 py-3 font-medium">Mobile App v2</td>
+                <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span></td>
+                <td class="px-4 py-3 text-muted-foreground">Engineering</td>
+                <td class="px-4 py-3 text-muted-foreground">2 hours ago</td>
+                <td class="px-4 py-3 text-right"><button class="text-primary hover:underline">View</button></td>
+              </tr>
+              <tr class="hover:bg-secondary/30 transition-colors">
+                <td class="px-4 py-3 font-medium">API Gateway</td>
+                <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span></td>
+                <td class="px-4 py-3 text-muted-foreground">Platform</td>
+                <td class="px-4 py-3 text-muted-foreground">5 hours ago</td>
+                <td class="px-4 py-3 text-right"><button class="text-primary hover:underline">View</button></td>
+              </tr>
+              <tr class="hover:bg-secondary/30 transition-colors">
+                <td class="px-4 py-3 font-medium">Dashboard Redesign</td>
+                <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">In Progress</span></td>
+                <td class="px-4 py-3 text-muted-foreground">Design</td>
+                <td class="px-4 py-3 text-muted-foreground">1 day ago</td>
+                <td class="px-4 py-3 text-right"><button class="text-primary hover:underline">View</button></td>
+              </tr>
+              <tr class="hover:bg-secondary/30 transition-colors">
+                <td class="px-4 py-3 font-medium">Legacy Migration</td>
+                <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400">Paused</span></td>
+                <td class="px-4 py-3 text-muted-foreground">Infrastructure</td>
+                <td class="px-4 py-3 text-muted-foreground">3 days ago</td>
+                <td class="px-4 py-3 text-right"><button class="text-primary hover:underline">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <!-- Form Elements Demo -->
+      <section class="bg-card border border-border rounded-lg shadow-card p-6">
+        <h3 class="font-semibold mb-4">Form Components</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-1.5">Text Input</label>
+              <input type="text" placeholder="Enter text..." class="w-full px-3 py-2 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1.5">Select</label>
+              <select class="w-full px-3 py-2 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring">
+                <option>Option 1</option>
+                <option>Option 2</option>
+                <option>Option 3</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1.5">Textarea</label>
+              <textarea rows="3" placeholder="Enter description..." class="w-full px-3 py-2 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring resize-none"></textarea>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-3">Button Variants</label>
+              <div class="flex flex-wrap gap-2">
+                <button class="px-4 py-2 rounded-md text-sm font-medium bg-primary text-primary-foreground">Primary</button>
+                <button class="px-4 py-2 rounded-md text-sm font-medium bg-secondary text-secondary-foreground">Secondary</button>
+                <button class="px-4 py-2 rounded-md text-sm font-medium bg-destructive text-destructive-foreground">Destructive</button>
+                <button class="px-4 py-2 rounded-md text-sm font-medium border border-border hover:bg-secondary">Outline</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-3">Badges</label>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary text-primary-foreground">Primary</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary text-secondary-foreground">Secondary</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive text-destructive-foreground">Destructive</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border border-border">Outline</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-3">Alert</label>
+              <div class="p-4 rounded-md bg-destructive/10 border border-destructive/20 text-destructive">
+                <p class="text-sm font-medium">Error</p>
+                <p class="text-sm opacity-90">Something went wrong. Please try again.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
